@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Block pushes whose tip has a stub docs/index.html (or related pages).
+set -euo pipefail
+ROOT="$(git rev-parse --show-toplevel)"
+CHECK="$ROOT/tools/hooks/reject-stub-pages.sh"
+if [[ ! -x "$CHECK" ]]; then
+  echo "missing $CHECK" >&2
+  exit 1
+fi
+
+# Always check the working tree / HEAD versions of watched files if they exist
+files=()
+for f in docs/index.html docs/schedule.html docs/archive/index.html; do
+  if git cat-file -e "HEAD:$f" 2>/dev/null; then
+    files+=("$f")
+  fi
+done
+# Recent archive snapshots in HEAD
+while IFS= read -r f; do
+  files+=("$f")
+done < <(git ls-tree -r --name-only HEAD -- docs/archive | grep -E '\.html$' | head -20)
+
+if [[ ${#files[@]} -eq 0 ]]; then
+  exit 0
+fi
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+for f in "${files[@]}"; do
+  mkdir -p "$tmp/$(dirname "$f")"
+  git show "HEAD:$f" > "$tmp/$f"
+done
+if ! (cd "$tmp" && "$CHECK" "${files[@]}"); then
+  echo >&2
+  echo "Push blocked: HEAD contains a placeholder or stub Nuggets Desk page." >&2
+  echo "Do not push until docs/index.html is real HTML (many KB), not a stub." >&2
+  exit 1
+fi
+exit 0

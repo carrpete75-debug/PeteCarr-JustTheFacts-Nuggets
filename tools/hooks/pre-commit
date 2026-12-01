@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Block commits that would publish a placeholder or truncated Nuggets Desk page.
+set -euo pipefail
+ROOT="$(git rev-parse --show-toplevel)"
+CHECK="$ROOT/tools/hooks/reject-stub-pages.sh"
+if [[ ! -x "$CHECK" ]]; then
+  echo "missing $CHECK" >&2
+  exit 1
+fi
+
+mapfile -t files < <(git diff --cached --name-only --diff-filter=ACM -- 'docs/index.html' 'docs/schedule.html' 'docs/archive/*.html' 'docs/archive/**/*.html')
+if [[ ${#files[@]} -eq 0 ]]; then
+  exit 0
+fi
+
+# Check the staged contents, not the working tree
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+staged=()
+for f in "${files[@]}"; do
+  mkdir -p "$tmp/$(dirname "$f")"
+  git show ":$f" > "$tmp/$f"
+  staged+=("$tmp/$f")
+done
+# The checker expects paths like docs/index.html, so run from $tmp
+if ! (cd "$tmp" && "$CHECK" "${files[@]}"); then
+  echo >&2
+  echo "Commit blocked: that would publish a placeholder or stub page to Nuggets Desk." >&2
+  echo "Write the real HTML (homepage is ~100 KB) or leave the live page unchanged." >&2
+  exit 1
+fi
+exit 0
