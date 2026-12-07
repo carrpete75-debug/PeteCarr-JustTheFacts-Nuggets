@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-05",
+  "checked": "2026-12-07",
   "season": "2026-27",
   "career_before_season": 198,
   "record": {
@@ -227,6 +227,17 @@
       "blk": 2,
       "result": "L 103–119",
       "espn_id": "401910077"
+    },
+    {
+      "date": "2026-12-06",
+      "opp": "vs Kings",
+      "pts": 30,
+      "reb": 13,
+      "ast": 10,
+      "stl": 1,
+      "blk": 1,
+      "result": "W 115–102",
+      "espn_id": "401937102"
     }
   ],
   "leaders": [
