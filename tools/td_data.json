@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-07",
+  "checked": "2026-12-11",
   "season": "2026-27",
   "career_before_season": 198,
   "record": {
@@ -238,6 +238,17 @@
       "blk": 1,
       "result": "W 115–102",
       "espn_id": "401937102"
+    },
+    {
+      "date": "2026-12-10",
+      "opp": "@ Warriors",
+      "pts": 18,
+      "reb": 4,
+      "ast": 7,
+      "stl": 0,
+      "blk": 1,
+      "result": "L 117–142",
+      "espn_id": "401937114"
     }
   ],
   "leaders": [
