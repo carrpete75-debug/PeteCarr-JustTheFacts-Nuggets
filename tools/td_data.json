@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-12",
+  "checked": "2026-12-13",
   "season": "2026-27",
   "career_before_season": 198,
   "record": {
@@ -249,6 +249,17 @@
       "blk": 1,
       "result": "L 117–142",
       "espn_id": "401937114"
+    },
+    {
+      "date": "2026-12-12",
+      "opp": "@ Jazz",
+      "pts": 19,
+      "reb": 5,
+      "ast": 10,
+      "stl": 3,
+      "blk": 0,
+      "result": "W 137–123",
+      "espn_id": "401910096"
     }
   ],
   "leaders": [
