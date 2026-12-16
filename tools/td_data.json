@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-13",
+  "checked": "2026-12-16",
   "season": "2026-27",
   "career_before_season": 198,
   "record": {
@@ -260,6 +260,17 @@
       "blk": 0,
       "result": "W 137–123",
       "espn_id": "401910096"
+    },
+    {
+      "date": "2026-12-15",
+      "opp": "@ Trail Blazers",
+      "pts": 30,
+      "reb": 5,
+      "ast": 6,
+      "stl": 1,
+      "blk": 0,
+      "result": "W 120–111",
+      "espn_id": "401910116"
     }
   ],
   "leaders": [
