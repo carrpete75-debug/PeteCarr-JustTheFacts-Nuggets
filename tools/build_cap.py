@@ -166,12 +166,14 @@ def build(d, asof):
     srcs = " ".join(f'<a href="{E(u)}" {EXT}>{E(t)}</a>' for t, u in d["sources"])
     min_note = next((p for p in std if p.get("min")), None)
 
-    deck = (f"Denver is {money(tm['apron_salary'] - th['second_apron'])} over the second apron and {money(tm['tax_salary'] - th['luxury_tax'])} over the luxury tax line. "
+    def ou(diff):
+        return f"{money(abs(diff))} {'over' if diff > 0 else 'under'}"
+    deck = (f"Denver is {ou(tm['apron_salary'] - th['second_apron'])} the second apron and {ou(tm['tax_salary'] - th['luxury_tax'])} the luxury tax line. "
             f"{len(std)} standard contracts count {money(active)}, plus {money(dead)} in dead money. Two-way and Exhibit 10 deals don't count against the cap.")
 
     return TEMPLATE.format(
         DECK=deck, ASOF=E(asof), CAP_NUMBER=money(cap_number), TAX=money(tm["tax_salary"]), APRON=money(tm["apron_salary"]),
-        OVER2=money(tm["apron_salary"] - th["second_apron"]), OVERTAX=money(tm["tax_salary"] - th["luxury_tax"]),
+        OVER2=ou(tm["apron_salary"] - th["second_apron"]), OVERTAX=ou(tm["tax_salary"] - th["luxury_tax"]), APRON_STATE=("Operating over the second apron" if tm["apron_salary"] > th["second_apron"] else "Operating under the second apron"),
         OVERCAP=money(cap_number - cap), STD=len(std), TW=len(tw), E10=len(e10), TOTAL=len(std) + len(tw) + len(e10),
         ACTIVE=money(active), DEAD=money(dead), TROWS="".join(trows),
         TAXGAP=money(tm["tax_salary"] - cap_number), APGAP=money(tm["apron_salary"] - tm["tax_salary"]),

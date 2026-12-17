@@ -102,17 +102,17 @@
     </section>
 
     <section class="card" aria-labelledby="sum-heading">
-      <div class="card-head"><h2 id="sum-heading">Where Denver stands</h2><span class="sched-count">Operating over the second apron</span></div>
+      <div class="card-head"><h2 id="sum-heading">Where Denver stands</h2><span class="sched-count">{APRON_STATE}</span></div>
       <dl class="cap-tiles">
         <div class="cap-tile"><dt>Cap number</dt><dd>{CAP_NUMBER}<small>{OVERCAP} over the cap</small></dd></div>
-        <div class="cap-tile cap-tile--alert"><dt>Tax salary</dt><dd>{TAX}<small>{OVERTAX} over the tax line</small></dd></div>
-        <div class="cap-tile cap-tile--alert"><dt>Apron salary</dt><dd>{APRON}<small>{OVER2} over the 2nd apron</small></dd></div>
+        <div class="cap-tile cap-tile--alert"><dt>Tax salary</dt><dd>{TAX}<small>{OVERTAX} the tax line</small></dd></div>
+        <div class="cap-tile cap-tile--alert"><dt>Apron salary</dt><dd>{APRON}<small>{OVER2} the 2nd apron</small></dd></div>
         <div class="cap-tile"><dt>Roster spots</dt><dd>{STD} of 15<small>standard · {TW} of 3 two-way · {E10} Exhibit 10 · {TOTAL} players under contract</small></dd></div>
       </dl>
       <div class="table-wrap"><table class="facts cap-small-table"><thead><tr><th scope="col">Threshold</th><th scope="col">2026–27 level</th><th scope="col">Denver figure</th><th scope="col">Denver vs. line</th></tr></thead><tbody>
         {TROWS}
       </tbody></table></div>
-      <p class="ros-foot">Cap number = {STD} standard cap hits ({ACTIVE}) + dead money ({DEAD}). Tax and apron salary are Spotrac's figures, matching Hoops Rumors ({HR_TAX} tax, {HR_AP} apron). Spotrac's tax figure is {TAXGAP} higher than the cap number; Spotrac doesn't itemize that difference. The {APGAP} gap between tax and apron salary equals Gordon's ($1,680,000) and Johnson's ($3,937,500) unlikely incentives, which Spotrac counts for apron purposes. Spotrac's "total cap allocations" ({SPOT_ALLOC}) also adds cap holds; see below.</p>
+      <p class="ros-foot">Cap number = {STD} standard cap hits ({ACTIVE}) + dead money ({DEAD}). Tax and apron salary are Spotrac's figures, checked against Hoops Rumors before the trade ({HR_TAX} tax, {HR_AP} apron, as of Nov 3); Hoops Rumors' post-trade figures were not re-checked. Spotrac's tax figure is {TAXGAP} higher than the cap number; Spotrac doesn't itemize that difference. The {APGAP} gap between tax and apron salary equals Johnson's $3,937,500 in unlikely incentives, which Spotrac counts for apron purposes (Gordon's $1,680,000 left with him in the Dec 16 trade). Spotrac's "total cap allocations" ({SPOT_ALLOC}) also adds cap holds; see below.</p>
       <p class="ros-foot">Projected tax bill (estimates, not final; the tax is assessed on end-of-season payroll): {EST}.</p>
       <p class="source-row">Sources: <a href="https://www.nba.com/news/nba-salary-cap-2026-27-season" target="_blank" rel="noopener noreferrer">NBA.com (cap, tax, aprons, minimum salary)</a> <a href="https://basketball.realgm.com/nba/info/salary_cap/" target="_blank" rel="noopener noreferrer">RealGM</a> <a href="https://www.spotrac.com/nba/denver-nuggets/yearly" target="_blank" rel="noopener noreferrer">Spotrac</a> <a href="https://www.hoopsrumors.com/2026/09/nba-2026-offseason-check-in-denver-nuggets.html" target="_blank" rel="noopener noreferrer">Hoops Rumors</a></p>
     </section>
