@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-16",
+  "checked": "2026-12-26",
   "season": "2026-27",
   "career_before_season": 198,
   "record": {
@@ -271,6 +271,61 @@
       "blk": 0,
       "result": "W 120–111",
       "espn_id": "401910116"
+    },
+    {
+      "date": "2026-12-17",
+      "opp": "vs Hawks",
+      "pts": 29,
+      "reb": 11,
+      "ast": 9,
+      "stl": 2,
+      "blk": 1,
+      "result": "L 115–122",
+      "espn_id": "401910132"
+    },
+    {
+      "date": "2026-12-19",
+      "opp": "vs Lakers",
+      "pts": 18,
+      "reb": 4,
+      "ast": 7,
+      "stl": 1,
+      "blk": 0,
+      "result": "L 106–114",
+      "espn_id": "401910148"
+    },
+    {
+      "date": "2026-12-21",
+      "opp": "@ Clippers",
+      "pts": 13,
+      "reb": 8,
+      "ast": 12,
+      "stl": 2,
+      "blk": 0,
+      "result": "W 126–88",
+      "espn_id": "401910168"
+    },
+    {
+      "date": "2026-12-23",
+      "opp": "@ Lakers",
+      "pts": 14,
+      "reb": 6,
+      "ast": 10,
+      "stl": 1,
+      "blk": 1,
+      "result": "W 132–110",
+      "espn_id": "401910184"
+    },
+    {
+      "date": "2026-12-25",
+      "opp": "@ Warriors",
+      "pts": 22,
+      "reb": 14,
+      "ast": 14,
+      "stl": 3,
+      "blk": 1,
+      "result": "W 116–108",
+      "espn_id": "401909101"
     }
   ],
   "leaders": [
@@ -296,7 +351,7 @@
     ],
     [
       "LeBron James",
-      125,
+      126,
       "Active"
     ]
   ],
@@ -392,6 +447,26 @@
     [
       "ESPN box score, Dec 2 @ PHI",
       "https://www.espn.com/nba/boxscore/_/gameId/401910077"
+    ],
+    [
+      "ESPN box score, 2026-12-17 vs Hawks",
+      "https://www.espn.com/nba/boxscore/_/gameId/401910132"
+    ],
+    [
+      "ESPN box score, 2026-12-19 vs Lakers",
+      "https://www.espn.com/nba/boxscore/_/gameId/401910148"
+    ],
+    [
+      "ESPN box score, 2026-12-21 @ Clippers",
+      "https://www.espn.com/nba/boxscore/_/gameId/401910168"
+    ],
+    [
+      "ESPN box score, 2026-12-23 @ Lakers",
+      "https://www.espn.com/nba/boxscore/_/gameId/401910184"
+    ],
+    [
+      "ESPN box score, 2026-12-25 @ Warriors",
+      "https://www.espn.com/nba/boxscore/_/gameId/401909101"
     ]
   ]
 }
